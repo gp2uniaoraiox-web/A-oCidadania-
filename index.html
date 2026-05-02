@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ONG Ação Cidadania | Sistema Estevão Saraiva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --main-color: #8f6eff;
+            --bg-body: #0a0f2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, var(--bg-body) 0%, #1b1c3e 50%, #0f1123 100%);
+            color: #f0f3ff;
+            padding-bottom: 80px;
+            scroll-behavior: smooth;
+            transition: background 0.5s ease;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: radial-gradient(ellipse at top, rgba(75, 45, 180, 0.3), transparent);
+            border-bottom: 2px solid var(--main-color);
+        }
+
+        .logo-3d {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            perspective: 400px;
+            cursor: pointer;
+        }
+
+        .logo-3d-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: floatSpin 6s infinite ease-in-out;
+        }
+
+        @keyframes floatSpin {
+            0%, 100% { transform: rotateY(0deg) translateY(0px); }
+            50% { transform: rotateY(12deg) translateY(-8px); }
+        }
+
+        .logo-3d img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--main-color);
+            background: #101235;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 20px 24px;
+            background: rgba(8, 10, 28, 0.7);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-3d {
+            background: linear-gradient(145deg, #2b2b6e, #191a3a);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #f0eaff;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #0b0b1f;
+        }
+
+        .btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 #0b0b1f; }
+        .btn-3d:hover { background: var(--main-color); }
+
+        .btn-admin-nav { background: linear-gradient(145deg, #8255ff, #5a33cc); }
+
+        .container { max-width: 1300px; margin: 20px auto; padding: 0 24px; }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin: 40px 0 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 6px solid var(--main-color);
+            padding-left: 20px;
+        }
+
+        #admin-panel {
+            display: none;
+            background: rgba(18, 20, 45, 0.9);
+            border-radius: 32px;
+            padding: 28px;
+            margin-bottom: 40px;
+            border: 2px solid var(--main-color);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .admin-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .card-3d {
+            background: rgba(30, 33, 76, 0.6);
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid rgba(160, 120, 255, 0.3);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card-3d:hover { transform: translateY(-5px); border-color: var(--main-color); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0e102c;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 30px;
+            padding: 30px;
+            border: 2px solid var(--main-color);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* GRID PARA FORMULÁRIO */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        h4 { 
+            color: var(--main-color); 
+            margin: 20px 0 10px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%; padding: 12px; background: #191d45;
+            border: 1px solid #5470ff; border-radius: 10px; color: white;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .btn-block {
+            width: 100%; background: var(--main-color); border: none;
+            padding: 15px; border-radius: 50px; color: white; font-weight: bold;
+            cursor: pointer; margin-top: 15px; box-shadow: 0 4px 0 #231c4b;
+            text-align: center;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .media-box {
+            position: relative; border-radius: 15px; overflow: hidden;
+            aspect-ratio: 1; border: 1px solid var(--main-color);
+            background: #000;
+        }
+
+        .media-box img { width: 100%; height: 100%; object-fit: cover; }
+        .media-box video { width: 100%; height: 100%; object-fit: cover; outline: none; }
+
+        .del-media-btn {
+            position: absolute; top: 8px; right: 8px;
+            background: #ff4466; color: white; border: none;
+            width: 28px; height: 28px; border-radius: 50%;
+            cursor: pointer; z-index: 10; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 30px; background: #2effb2;
+            color: #0a0f2a; font-weight: bold; padding: 12px 25px;
+            border-radius: 50px; z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-3d">
+        <div class="logo-3d-inner">
+            <img id="ngo-logo" src="https://placehold.co/400x400/3a2b8a/ffffff?text=ONG" alt="Logo">
+        </div>
+    </div>
+    <h1 id="sys-title">ONG Ação Cidadania</h1>
+    <p>💙 Sistema Estevão Saraiva | Cursos e Projetos</p>
+</header>
+
+<nav>
+    <button class="btn-3d" onclick="window.scrollTo(0,0)"><i class="fas fa-home"></i> Início</button>
+    <button class="btn-3d" onclick="openModal('modalCadastro')"><i class="fas fa-edit"></i> Inscrição</button>
+    <button class="btn-3d" onclick="openModal('modalCursos')"><i class="fas fa-book"></i> Cursos</button>
+    <button class="btn-3d btn-admin-nav" onclick="loginAdmin()"><i class="fas fa-lock"></i> Admin</button>
+</nav>
+
+<div class="container">
+    <div id="admin-panel">
+        <h3>🛡️ Gerenciamento do Sistema</h3>
+        <div class="admin-grid">
+            <div class="admin-card">
+                <p>🎨 Visual & Tema</p>
+                <label>Título Cabeçalho</label>
+                <input type="text" id="input-sys-title" oninput="updateLiveConfig()">
+                <label>Cor Principal</label>
+                <input type="color" id="input-sys-color" oninput="updateLiveConfig()">
+            </div>
+            <div class="admin-card">
+                <p>🖼️ Logotipo</p>
+                <input type="file" id="uploadLogo" hidden accept="image/*" onchange="substituirLogo(this)">
+                <button class="btn-block" onclick="document.getElementById('uploadLogo').click()">Mudar Logo</button>
+            </div>
+            <div class="admin-card">
+                <p>📂 Conteúdo</p>
+                <button class="btn-block" onclick="addItem('curso')">Novo Curso</button>
+                <button class="btn-block" onclick="addItem('projeto')">Novo Projeto</button>
+            </div>
+            <div class="admin-card">
+                <p>📸 Mídias</p>
+                <input type="file" id="upFile" hidden onchange="handleFileUpload(this)">
+                <button class="btn-block" onclick="document.getElementById('upFile').click()">Subir Vídeo/Foto</button>
+                <button class="btn-block" style="background:#ff4466" onclick="logoutAdmin()">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title"><i class="fas fa-hands-helping"></i> Nossos Projetos Sociais</div>
+    <div id="projetos-area-inicial" class="grid-items"></div>
+
+    <div class="section-title"><i class="fas fa-images"></i> Galeria Comunitária</div>
+    <div id="galeria-area" class="galeria-grid"></div>
+</div>
+
+<div id="modalCadastro" class="modal">
+    <div class="modal-content">
+        <h2>📝 Formulário de Inscrição</h2>
+        <form onsubmit="registrarFamilia(event)">
+            
+            <h4>🎯 Curso ou Projeto de Interesse</h4>
+            <select id="f-interesse" required style="margin-bottom: 20px;"><option value="">Carregando...</option></select>
+
+            <h4>👤 Dados do Responsável (Adulto)</h4>
+            <div class="form-row">
+                <input type="text" placeholder="Nome Completo do Adulto" required>
+                <input type="text" placeholder="RG do Adulto" required>
+                <input type="text" placeholder="CPF do Adulto" required>
+            </div>
+            <div class="form-row">
+                <input type="text" placeholder="Título Eleitoral (Opcional)">
+                <input type="tel" placeholder="Telefone para Contato" required>
+                <input type="email" placeholder="E-mail (Opcional)">
+            </div>
+
+            <h4>🏠 Endereço Residencial</h4>
+            <div class="form-row">
+                <input type="text" placeholder="Rua" required>
+                <input type="text" placeholder="Número/Apto" required>
+            </div>
+            <div class="form-row">
+                <input type="text" placeholder="Bairro" required>
+                <input type="text" placeholder="Estado ou Município" required>
+            </div>
+
+            <h4>🧒 Dados das Crianças</h4>
+            <div class="form-row">
+                <input type="number" id="f-num-kids" placeholder="Nº de crianças cadastradas" required min="1" onchange="gerarCamposCriancas()">
+            </div>
+            <div id="campos-criancas">
+                </div>
+
+            <h4>🛡️ Termos e Autorizações</h4>
+            <label class="checkbox-row">
+                <input type="checkbox" required>
+                Eu autorizo o uso de imagem para as redes sociais.
+            </label>
+
+            <button type="submit" class="btn-block">Finalizar Cadastro</button>
+            <button type="button" class="btn-block" style="background:#333" onclick="closeModal('modalCadastro')">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+<div id="modalCursos" class="modal">
+    <div class="modal-content">
+        <h2>📚 Nossos Cursos</h2>
+        <div id="lista-cursos-modal" class="grid-items" style="margin-top:20px"></div>
+        <button class="btn-block" onclick="closeModal('modalCursos')">Voltar</button>
+    </div>
+</div>
+
+<script>
+    let db = {
+        projetos: JSON.parse(localStorage.getItem('ong_projetos')) || [],
+        cursos: JSON.parse(localStorage.getItem('ong_cursos')) || [],
+        midias: JSON.parse(localStorage.getItem('ong_midias')) || [],
+        config: JSON.parse(localStorage.getItem('ong_config')) || { title: "ONG Ação Cidadania", mainColor: "#8f6eff" },
+        isAdmin: false
+    };
+
+    window.onload = () => { applyConfig(); checkLogo(); renderAll(); };
+
+    // Função para gerar campos de crianças dinamicamente
+    function gerarCamposCriancas() {
+        const num = document.getElementById('f-num-kids').value;
+        const container = document.getElementById('campos-criancas');
+        container.innerHTML = '';
+        
+        for(let i = 1; i <= num; i++) {
+            container.innerHTML += `
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
+                    <p style="margin-bottom: 10px; font-weight: bold; font-size: 0.8rem">Criança ${i}</p>
+                    <div class="form-row">
+                        <input type="text" placeholder="Nome da Criança" required>
+                        <input type="text" placeholder="RG da Criança" required>
+                        <input type="number" placeholder="Idade" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Possui alguma deficiência?">
+                        <input type="text" placeholder="Restrição médica?">
+                        <input type="text" placeholder="Toma algum remédio contínuo?">
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function applyConfig() {
+        document.getElementById('sys-title').innerText = db.config.title;
+        document.getElementById('input-sys-title').value = db.config.title;
+        document.getElementById('input-sys-color').value = db.config.mainColor;
+        document.documentElement.style.setProperty('--main-color', db.config.mainColor);
+    }
+
+    function updateLiveConfig() {
+        db.config.title = document.getElementById('input-sys-title').value;
+        db.config.mainColor = document.getElementById('input-sys-color').value;
+        localStorage.setItem('ong_config', JSON.stringify(db.config));
+        applyConfig();
+    }
+
+    function checkLogo() {
+        const savedLogo = localStorage.getItem('ong_logo');
+        if(savedLogo) document.getElementById('ngo-logo').src = savedLogo;
+    }
+
+    function substituirLogo(input) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            localStorage.setItem('ong_logo', e.target.result);
+            document.getElementById('ngo-logo').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderAll() {
+        const pArea = document.getElementById('projetos-area-inicial');
+        pArea.innerHTML = db.projetos.length > 0 ? db.projetos.map(p => `
+            <div class="card-3d">
+                <h4><i class="fas fa-star" style="color: var(--main-color)"></i> ${p.nome}</h4>
+                <p>${p.horario}</p>
+                ${db.isAdmin ? `<button onclick="removeItem('projeto', ${p.id})" style="background:red; color:white; border:none; padding:5px; border-radius:5px; margin-top:10px; cursor:pointer;">Excluir</button>` : ''}
+            </div>
+        `).join('') : '<p>Nenhum projeto cadastrado.</p>';
+
+        document.getElementById('lista-cursos-modal').innerHTML = db.cursos.map(c => `
+            <div class="card-3d">
+                <h4>${c.nome}</h4>
+                <p>${c.horario}</p>
+                ${db.isAdmin ? `<button onclick="removeItem('curso', ${c.id})" style="background:red; color:white; border:none; padding:5px; border-radius:5px; margin-top:10px; cursor:pointer;">Excluir</button>` : ''}
+            </div>
+        `).join('');
+
+        const galeria = document.getElementById('galeria-area');
+        galeria.innerHTML = db.midias.map((m, i) => `
+            <div class="media-box">
+                ${db.isAdmin ? `<button class="del-media-btn" onclick="removeItem('midia', ${i})">×</button>` : ''}
+                ${m.type === 'video' ? `<video src="${m.url}" controls playsinline></video>` : `<img src="${m.url}">`}
+            </div>
+        `).join('');
+
+        const select = document.getElementById('f-interesse');
+        select.innerHTML = '<option value="">Selecione um curso ou projeto...</option>' + 
+            db.cursos.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('') +
+            db.projetos.map(p => `<option value="${p.nome}">${p.nome}</option>`).join('');
+    }
+
+    function addItem(type) {
+        let n = prompt("Nome do " + type + ":");
+        let h = prompt("Descrição/Horário:");
+        if(n && h) {
+            db[type + 's'].push({id: Date.now(), nome: n, horario: h});
+            syncDB();
+        }
+    }
+
+    function removeItem(type, id) {
+        if(!confirm("Tem certeza?")) return;
+        if(type === 'midia') db.midias.splice(id, 1);
+        else db[type + 's'] = db[type + 's'].filter(x => x.id !== id);
+        syncDB();
+    }
+
+    function handleFileUpload(input) {
+        const file = input.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            db.midias.push({url: e.target.result, type: file.type.includes('video') ? 'video' : 'image'});
+            syncDB();
+            showToast("Mídia salva!");
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function registrarFamilia(e) {
+        e.preventDefault();
+        showToast("✅ Cadastro Realizado com Sucesso!");
+        closeModal('modalCadastro');
+        e.target.reset();
+        document.getElementById('campos-criancas').innerHTML = '';
+    }
+
+    function syncDB() {
+        localStorage.setItem('ong_projetos', JSON.stringify(db.projetos));
+        localStorage.setItem('ong_cursos', JSON.stringify(db.cursos));
+        localStorage.setItem('ong_midias', JSON.stringify(db.midias));
+        renderAll();
+    }
+
+    function loginAdmin() {
+        if(prompt("Senha Administrativa:") === "6968") {
+            db.isAdmin = true;
+            document.getElementById('admin-panel').style.display = 'block';
+            renderAll();
+        }
+    }
+
+    function logoutAdmin() {
+        db.isAdmin = false;
+        document.getElementById('admin-panel').style.display = 'none';
+        renderAll();
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    function showToast(m) {
+        const t = document.createElement('div'); t.className = 'toast'; t.innerText = m;
+        document.body.appendChild(t); setTimeout(() => t.remove(), 2500);
+    }
+</script>
+</body>
+</html>
